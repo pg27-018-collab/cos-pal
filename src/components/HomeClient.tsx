@@ -307,11 +307,6 @@ export default function HomeClient({
               <span className="font-serif italic font-normal text-[#4C3F5E]">WORLD.</span>
             </h1>
 
-            <p className="hero-stagger text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed font-normal">
-              Fashion beyond boundaries. Effortless couture dresses, architectural tailoring, and
-              modern essentials crafted for your next identity.
-            </p>
-
             <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/shop"
