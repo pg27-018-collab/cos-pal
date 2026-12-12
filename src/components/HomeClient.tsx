@@ -5,7 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowDown, Sparkles, SlidersHorizontal, Heart, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ArrowDown, Sparkles, SlidersHorizontal, Heart, ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard, { ProductCardData } from '@/components/ProductCard';
 import Hero3DScene from '@/components/three/Hero3DScene';
 import { useStore } from '@/context/StoreContext';
@@ -248,8 +248,14 @@ export default function HomeClient({
 }) {
   const { addToCart, theme } = useStore();
   const heroRef = useRef<HTMLDivElement>(null);
+  const quickNavRef = useRef<HTMLDivElement>(null);
   const [activeDress, setActiveDress] = useState(STYLISH_DRESSES[0]);
   const [dressTint, setDressTint] = useState(DRESS_TINTS[0]);
+
+  const scrollQuickNav = (dir: 'left' | 'right') => {
+    if (!quickNavRef.current) return;
+    quickNavRef.current.scrollBy({ left: dir === 'left' ? -320 : 320, behavior: 'smooth' });
+  };
 
   // Personalised Shopping State
   const [prefCategory, setPrefCategory] = useState('All');
@@ -338,21 +344,44 @@ export default function HomeClient({
 
       {/* CIRCULAR QUICK SHOP STRIP */}
       <section id="quick-nav" className="py-10 px-6 sm:px-10 bg-white border-b border-zinc-200/70">
-        <div className="max-w-6xl mx-auto flex items-center justify-start sm:justify-center gap-6 overflow-x-auto pb-2">
-          {STYLISH_DRESSES.slice(0, 6).map((d) => (
-            <Link
-              key={d.id}
-              href={`/couture/${d.id}`}
-              className="group flex flex-col items-center gap-2 shrink-0"
-            >
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E8D5C1] group-hover:border-[#4A3323] transition-colors shadow-sm">
-                <img src={d.img} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <span className="text-[11px] font-medium text-[#3B2618] max-w-[96px] truncate text-center">
-                {d.name}
-              </span>
-            </Link>
-          ))}
+        <div className="max-w-6xl mx-auto relative flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => scrollQuickNav('left')}
+            aria-label="Scroll left"
+            className="w-10 h-10 rounded-full bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-[#3B2618] hover:bg-[#FAF7F2] shrink-0 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            ref={quickNavRef}
+            className="flex-1 flex items-center gap-6 overflow-x-auto pb-2 scroll-smooth"
+          >
+            {STYLISH_DRESSES.map((d) => (
+              <Link
+                key={d.id}
+                href={`/couture/${d.id}`}
+                className="group flex flex-col items-center gap-2 shrink-0"
+              >
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E8D5C1] group-hover:border-[#4A3323] transition-colors shadow-sm">
+                  <img src={d.img} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <span className="text-[11px] font-bold text-[#3B2618] max-w-[100px] truncate text-center">
+                  {d.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollQuickNav('right')}
+            aria-label="Scroll right"
+            className="w-10 h-10 rounded-full bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-[#3B2618] hover:bg-[#FAF7F2] shrink-0 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
 
