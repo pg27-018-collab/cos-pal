@@ -26,7 +26,7 @@ export default function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 pointer-events-none">
         <div className="max-w-7xl mx-auto pointer-events-auto bg-[#F5F2EB]/85 backdrop-blur-xl border border-zinc-900/10 rounded-full px-5 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-sm">
           {/* Brand */}
-          <Link href="/" className="text-base sm:text-lg font-bold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
+          <Link href="/" className="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
             COS PAL
           </Link>
 
@@ -36,7 +36,7 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-[11px] uppercase tracking-[0.12em] text-zinc-700 hover:text-zinc-950 transition-colors font-medium whitespace-nowrap"
+                className="text-[11px] uppercase tracking-[0.12em] text-zinc-900 hover:text-zinc-950 transition-colors font-semibold whitespace-nowrap"
               >
                 {item.label}
               </Link>
