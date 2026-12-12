@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
 import { ShoppingBag, Truck, RotateCcw, Ruler, X, Sparkles } from 'lucide-react';
@@ -32,7 +32,7 @@ const TONES = [
   { name: 'Ice Blue', hex: '#93C5FD' },
 ];
 
-export default function CoutureDetailPage() {
+function CoutureDetailContent() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { addToCart } = useStore();
@@ -199,5 +199,13 @@ export default function CoutureDetailPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function CoutureDetailPage() {
+  return (
+    <Suspense fallback={<div className="pt-36 text-center text-zinc-500">Loading couture piece...</div>}>
+      <CoutureDetailContent />
+    </Suspense>
   );
 }
