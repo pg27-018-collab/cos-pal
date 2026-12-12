@@ -550,7 +550,7 @@ export default function HomeClient({
               key={dress.id}
               className="group rounded-3xl overflow-hidden bg-white/80 border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col"
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#F3E8E2]">
+              <Link href={`/couture/${dress.id}`} className="relative aspect-[3/4] overflow-hidden bg-[#F3E8E2] block">
                 <img
                   src={dress.img}
                   alt={dress.name}
@@ -560,12 +560,12 @@ export default function HomeClient({
                 <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1C1622]/85 text-[#FAF7F2] text-[10px] uppercase tracking-wider font-semibold">
                   {dress.tag}
                 </span>
-              </div>
+              </Link>
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-[#1C1622]">{dress.name}</h3>
+                <Link href={`/couture/${dress.id}`}>
+                  <h3 className="text-base font-bold text-[#1C1622] hover:underline">{dress.name}</h3>
                   <p className="text-xs text-zinc-500 mt-1">{dress.material}</p>
-                </div>
+                </Link>
                 <div className="flex items-center justify-between pt-2">
                   <span className="text-base font-bold text-[#1C1622]">{dress.price}</span>
                   <button
