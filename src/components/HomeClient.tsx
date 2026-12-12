@@ -73,7 +73,7 @@ const STYLISH_DRESSES = [
     tag: 'Signature Couture',
     price: '₹34,999',
     material: 'Layered Organza & Hand-Beaded Tulle',
-    img: '/images/hero-gown.png',
+    img: '/images/hero-gown.jpg',
     href: '/shop?category=womens-clothing',
   },
   {
