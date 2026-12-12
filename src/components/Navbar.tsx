@@ -24,19 +24,19 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 pointer-events-none">
-        <div className="max-w-7xl mx-auto pointer-events-auto bg-[#F5F2EB]/80 backdrop-blur-xl border border-zinc-900/10 rounded-full px-5 sm:px-7 py-3 flex items-center justify-between shadow-sm">
+        <div className="max-w-7xl mx-auto pointer-events-auto bg-[#F5F2EB]/85 backdrop-blur-xl border border-zinc-900/10 rounded-full px-5 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-sm">
           {/* Brand */}
-          <Link href="/" className="text-lg sm:text-xl font-bold tracking-[0.22em] text-zinc-950 uppercase">
+          <Link href="/" className="text-base sm:text-lg font-bold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
             COS PAL
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-xs uppercase tracking-[0.14em] text-zinc-700 hover:text-zinc-950 transition-colors font-medium"
+                className="text-[11px] uppercase tracking-[0.12em] text-zinc-700 hover:text-zinc-950 transition-colors font-medium whitespace-nowrap"
               >
                 {item.label}
               </Link>
@@ -44,7 +44,7 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               onClick={toggleTheme}
               className="px-3 py-1.5 rounded-full bg-zinc-950/5 hover:bg-zinc-950/10 text-zinc-800 transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-semibold"
