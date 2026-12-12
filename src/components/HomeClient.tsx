@@ -314,9 +314,8 @@ export default function HomeClient({
               • COS PAL COUTURE EDIT •
             </p>
 
-            <h1 className="hero-stagger text-5xl sm:text-7xl font-serif font-normal tracking-[-0.02em] leading-[1.06] text-[#3B2618]">
-              Dress for <br />
-              the <span className="italic">season!</span>
+            <h1 className="hero-stagger text-4xl sm:text-5xl xl:text-6xl font-serif font-normal tracking-[-0.02em] leading-tight text-[#3B2618]">
+              Dress for the <span className="italic">season!</span>
             </h1>
 
             <div className="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
