@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
-import { Search, ShoppingBag, Heart, User, Menu, X, ShieldCheck } from 'lucide-react';
+import { Search, ShoppingBag, Heart, User, Menu, X, ShieldCheck, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = [
@@ -18,7 +18,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const { cartCount, setIsCartOpen, setIsSearchOpen, wishlistIds, user, toast } = useStore();
+  const { cartCount, setIsCartOpen, setIsSearchOpen, wishlistIds, user, toast, theme, toggleTheme } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -44,7 +44,17 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              onClick={toggleTheme}
+              className="px-3 py-1.5 rounded-full bg-zinc-950/5 hover:bg-zinc-950/10 text-zinc-800 transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-semibold"
+              aria-label="Toggle Warm / Night Mode"
+              title={theme === 'warm' ? 'Switch to Night Dark Mode' : 'Switch to Warm Mode'}
+            >
+              {theme === 'warm' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
+              <span className="hidden sm:inline">{theme === 'warm' ? 'Night' : 'Warm'}</span>
+            </button>
+
             <button
               onClick={() => setIsSearchOpen(true)}
               className="p-2 rounded-full hover:bg-zinc-900/5 text-zinc-800 transition-colors cursor-pointer"

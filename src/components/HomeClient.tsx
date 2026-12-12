@@ -5,9 +5,10 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowDown, Sparkles, SlidersHorizontal, Heart } from 'lucide-react';
+import { ArrowRight, ArrowDown, Sparkles, SlidersHorizontal, Heart, ShoppingBag } from 'lucide-react';
 import ProductCard, { ProductCardData } from '@/components/ProductCard';
 import Hero3DScene from '@/components/three/Hero3DScene';
+import { useStore } from '@/context/StoreContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,40 +69,64 @@ const COLLECTIONS = [
 
 const STYLISH_DRESSES = [
   {
-    id: 'glacier',
+    id: 'glacier-ball-gown',
     name: 'Glacier Shimmer Ball Gown',
     tag: 'Signature Couture',
     price: '₹34,999',
+    priceValue: 34999,
     material: 'Layered Organza & Hand-Beaded Tulle',
     img: '/images/hero-gown.jpg',
     href: '/shop?category=womens-clothing',
   },
   {
-    id: 'satin',
-    name: 'Sculpted Satin Midi Dress',
-    tag: 'Evening Edit',
-    price: '₹15,999',
-    material: 'Eco-Cupro Liquid Satin',
-    img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80',
-    href: '/shop?category=womens-clothing',
-  },
-  {
-    id: 'velvet',
-    name: 'Velvet Evening Slip Gown',
-    tag: 'Runway Capsule',
-    price: '₹35,999',
-    material: 'Silk-Blend Crushed Velvet',
-    img: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80',
+    id: 'champagne-draped-gown',
+    name: 'Champagne Draped Silk Gown',
+    tag: 'Red Carpet Edit',
+    price: '₹42,999',
+    priceValue: 42999,
+    material: 'Crystal-Beaded Tulle & Silk Organza',
+    img: '/images/dresses/dress-champagne.png',
     href: '/shop?category=luxury-fashion',
   },
   {
-    id: 'lavender',
-    name: 'Lavender Silk Drape Blazer Dress',
-    tag: 'Atelier Tailoring',
-    price: '₹17,999',
-    material: 'Mulberry Silk & Viscose Crepe',
-    img: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80',
-    href: '/shop?category=womens-clothing',
+    id: 'crimson-beaded-gown',
+    name: 'Crimson Beaded Couture Gown',
+    tag: 'Runway Capsule',
+    price: '₹45,999',
+    priceValue: 45999,
+    material: 'Hand-Embellished Ruby Tulle & Satin',
+    img: '/images/dresses/dress-crimson.png',
+    href: '/shop?category=luxury-fashion',
+  },
+  {
+    id: 'seraphim-winged-gown',
+    name: 'Seraphim Winged Lace Gown',
+    tag: 'Fantasy Couture',
+    price: '₹54,999',
+    priceValue: 54999,
+    material: 'Ivory Chantilly Lace & Sculpted Wings',
+    img: '/images/dresses/dress-angel.png',
+    href: '/shop?category=luxury-fashion',
+  },
+  {
+    id: 'emerald-crystal-gown',
+    name: 'Emerald Crystal Witch Gown',
+    tag: 'Avant-Garde Edit',
+    price: '₹49,999',
+    priceValue: 49999,
+    material: 'Emerald Velvet & Faceted Crystal',
+    img: '/images/dresses/dress-emerald.png',
+    href: '/shop?category=luxury-fashion',
+  },
+  {
+    id: 'noir-batwing-gown',
+    name: 'Noir Batwing Lace Gown',
+    tag: 'Gothic Couture',
+    price: '₹52,999',
+    priceValue: 52999,
+    material: 'Black Guipure Lace & Sheer Silk',
+    img: '/images/dresses/dress-noir-wings.jpg',
+    href: '/shop?category=luxury-fashion',
   },
 ];
 
@@ -122,6 +147,7 @@ export default function HomeClient({
   newArrivals: ProductCardData[];
   allProducts: ProductCardData[];
 }) {
+  const { addToCart, theme } = useStore();
   const heroRef = useRef<HTMLDivElement>(null);
   const [activeDress, setActiveDress] = useState(STYLISH_DRESSES[0]);
   const [dressTint, setDressTint] = useState(DRESS_TINTS[0]);
@@ -161,7 +187,12 @@ export default function HomeClient({
     .slice(0, 4);
 
   return (
-    <div ref={heroRef} className="overflow-x-hidden bg-[#FAF7F2]">
+    <div
+      ref={heroRef}
+      className={`overflow-x-hidden transition-colors duration-300 ${
+        theme === 'dark' ? 'bg-[#0F0D13] text-[#FAF7F2]' : 'bg-[#FAF7F2] text-[#1C1622]'
+      }`}
+    >
       {/* 1. IMMERSIVE EDITORIAL HERO */}
       <section className="relative min-h-screen w-full flex items-center pt-28 pb-16 px-6 sm:px-10 bg-gradient-to-br from-[#FAF7F2] via-[#F3E8E2]/70 to-[#E6DFF2]/60">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -368,12 +399,26 @@ export default function HomeClient({
                 <p className="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">{activeDress.tag}</p>
                 <p className="text-sm font-bold text-[#1C1622] mt-0.5">{activeDress.material}</p>
               </div>
-              <Link
-                href={activeDress.href}
-                className="px-5 py-2.5 rounded-full bg-[#1C1622] text-[#FAF7F2] text-xs font-semibold shrink-0 hover:bg-[#32283D]"
+              <button
+                type="button"
+                onClick={() =>
+                  addToCart({
+                    productId: activeDress.id,
+                    slug: activeDress.id,
+                    name: activeDress.name,
+                    brand: 'COS PAL Couture',
+                    image: activeDress.img,
+                    price: activeDress.priceValue,
+                    size: 'M',
+                    color: dressTint.name,
+                    quantity: 1,
+                  })
+                }
+                className="px-5 py-2.5 rounded-full bg-[#1C1622] text-[#FAF7F2] text-xs font-semibold shrink-0 hover:bg-[#32283D] flex items-center gap-1.5 cursor-pointer"
               >
-                Shop {activeDress.price}
-              </Link>
+                <ShoppingBag className="w-3.5 h-3.5" />
+                Add {activeDress.price}
+              </button>
             </div>
           </div>
 
@@ -401,6 +446,57 @@ export default function HomeClient({
               </motion.div>
             </AnimatePresence>
           </div>
+        </div>
+
+        {/* All 6 Couture & Fantasy Dresses Visible Grid */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {STYLISH_DRESSES.map((dress) => (
+            <div
+              key={dress.id}
+              className="group rounded-3xl overflow-hidden bg-white/80 border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#F3E8E2]">
+                <img
+                  src={dress.img}
+                  alt={dress.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#1C1622]/85 text-[#FAF7F2] text-[10px] uppercase tracking-wider font-semibold">
+                  {dress.tag}
+                </span>
+              </div>
+              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-bold text-[#1C1622]">{dress.name}</h3>
+                  <p className="text-xs text-zinc-500 mt-1">{dress.material}</p>
+                </div>
+                <div className="flex items-center justify-between pt-2">
+                  <span className="text-base font-bold text-[#1C1622]">{dress.price}</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addToCart({
+                        productId: dress.id,
+                        slug: dress.id,
+                        name: dress.name,
+                        brand: 'COS PAL Couture',
+                        image: dress.img,
+                        price: dress.priceValue,
+                        size: 'M',
+                        color: 'Original',
+                        quantity: 1,
+                      })
+                    }
+                    className="px-4 py-2 rounded-full bg-[#1C1622] text-[#FAF7F2] text-xs font-semibold hover:bg-[#32283D] flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

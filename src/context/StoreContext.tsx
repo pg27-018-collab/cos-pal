@@ -41,6 +41,8 @@ interface StoreContextType {
   logout: () => Promise<void>;
   toast: string | null;
   showToast: (msg: string) => void;
+  theme: 'warm' | 'dark';
+  toggleTheme: () => void;
 }
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -52,6 +54,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'warm' | 'dark'>('warm');
+
+  useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem('cospal_theme');
+      if (savedTheme === 'dark' || savedTheme === 'warm') {
+        setTheme(savedTheme);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.body.style.backgroundColor = '#0F0D13';
+      document.body.style.color = '#FAF7F2';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.body.style.backgroundColor = '#FAF7F2';
+      document.body.style.color = '#18181B';
+    }
+    try {
+      localStorage.setItem('cospal_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'warm' ? 'dark' : 'warm'));
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -191,6 +224,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         logout,
         toast,
         showToast,
+        theme,
+        toggleTheme,
       }}
     >
       {children}
