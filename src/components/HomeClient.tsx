@@ -293,11 +293,19 @@ export default function HomeClient({
       }`}
     >
       {/* 1. IMMERSIVE EDITORIAL HERO */}
-      <section className="relative min-h-screen w-full flex items-center pt-28 pb-16 px-6 sm:px-10 bg-gradient-to-br from-[#FAF7F2] via-[#F3E8E2]/70 to-[#E6DFF2]/60">
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative min-h-[88vh] w-full flex items-center pt-28 pb-20 px-6 sm:px-10 overflow-hidden bg-[#FAF7F2]">
+        {/* Subtle Full-Bleed Background Banner */}
+        <img
+          src="/images/hero-gown.jpg"
+          alt="COS PAL Couture Background"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-25 scale-105 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/80 to-[#FAF7F2]/30 pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
           {/* Left Typography */}
-          <div className="lg:col-span-6 z-10 space-y-7">
-            <div className="hero-stagger flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-zinc-500 font-semibold">
+          <div className="lg:col-span-6 space-y-7">
+            <div className="hero-stagger flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-zinc-600 font-semibold">
               <span className="w-8 h-[1px] bg-zinc-400" />
               COS PAL • Couture &amp; Luxury
             </div>
@@ -317,7 +325,7 @@ export default function HomeClient({
               </Link>
               <a
                 href="#dress-lookbook"
-                className="px-7 py-3.5 rounded-full bg-transparent border border-[#1C1622]/25 text-[#1C1622] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-white/80 transition-all"
+                className="px-7 py-3.5 rounded-full bg-white/75 backdrop-blur-md border border-[#1C1622]/20 text-[#1C1622] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-white transition-all"
               >
                 View Couture Dresses
               </a>
@@ -325,8 +333,10 @@ export default function HomeClient({
           </div>
 
           {/* Right Signature Gown Showcase */}
-          <div className="lg:col-span-6 h-[480px] sm:h-[580px] lg:h-[640px] relative">
-            <Hero3DScene />
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[400px] aspect-[3/4] relative rounded-3xl overflow-hidden shadow-2xl border border-white/60">
+              <Hero3DScene />
+            </div>
           </div>
         </div>
 
