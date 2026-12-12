@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { label: 'Women', href: '/shop?category=womens-clothing' },
   { label: 'Streetwear', href: '/shop?category=streetwear' },
   { label: 'Wearables', href: '/shop?category=smart-wearables' },
-  { label: 'Accessories', href: '/shop?category=bags-accessories' },
   { label: 'Collections', href: '/shop' },
   { label: 'Sale', href: '/shop?sort=price_asc' },
 ];

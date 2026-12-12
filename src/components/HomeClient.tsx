@@ -19,7 +19,6 @@ const QUICK_CATEGORIES = [
   { label: 'Streetwear', href: '/shop?category=streetwear' },
   { label: 'Sneakers', href: '/shop?category=sneakers-footwear' },
   { label: 'Smart Wearables', href: '/shop?category=smart-wearables' },
-  { label: 'Luxury Bags', href: '/shop?category=bags-accessories' },
 ];
 
 const COLLECTIONS = [
