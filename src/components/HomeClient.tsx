@@ -309,12 +309,12 @@ export default function HomeClient({
           </div>
 
           {/* Right Editorial Typography */}
-          <div className="lg:col-span-6 text-center lg:text-left space-y-6">
-            <p className="hero-stagger text-[11px] uppercase tracking-[0.28em] text-[#4A3323] font-semibold">
+          <div className="lg:col-span-6 text-center lg:text-left space-y-8 lg:pl-8">
+            <p className="hero-stagger text-[11px] uppercase tracking-[0.32em] text-[#4A3323]/80 font-semibold">
               • COS PAL COUTURE EDIT •
             </p>
 
-            <h1 className="hero-stagger text-5xl sm:text-7xl font-serif font-normal tracking-tight leading-[0.98] text-[#3B2618]">
+            <h1 className="hero-stagger text-5xl sm:text-7xl font-serif font-normal tracking-[-0.02em] leading-[1.06] text-[#3B2618]">
               Dress for <br />
               the <span className="italic">season!</span>
             </h1>
@@ -322,13 +322,13 @@ export default function HomeClient({
             <div className="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
                 href="/shop"
-                className="px-8 py-3.5 border border-[#4A3323] text-[#4A3323] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#4A3323] hover:text-white transition-all"
+                className="px-9 py-3.5 border border-[#4A3323] text-[#4A3323] text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-[#4A3323] hover:text-white transition-all"
               >
                 Shop Now
               </Link>
               <a
                 href="#dress-lookbook"
-                className="px-8 py-3.5 bg-white/85 text-[#3B2618] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-white transition-all shadow-sm"
+                className="px-9 py-3.5 bg-white/90 text-[#3B2618] text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-white transition-all shadow-sm"
               >
                 Couture Dresses
               </a>
