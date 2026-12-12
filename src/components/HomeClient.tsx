@@ -299,9 +299,14 @@ export default function HomeClient({
     .filter((p) => {
       const price = p.discountPrice ?? p.price;
       const matchesBudget = price <= prefBudget;
+      const slug = p.category?.slug || '';
       const matchesCat =
         prefCategory === 'All' ||
-        p.category?.name.toLowerCase().includes(prefCategory.toLowerCase());
+        (prefCategory === 'Men' && slug === 'mens-clothing') ||
+        (prefCategory === 'Women' && slug === 'womens-clothing') ||
+        (prefCategory !== 'Men' &&
+          prefCategory !== 'Women' &&
+          p.category?.name.toLowerCase().includes(prefCategory.toLowerCase()));
       return matchesBudget && matchesCat;
     })
     .slice(0, 4);
