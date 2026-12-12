@@ -252,6 +252,21 @@ export default function HomeClient({
   const [activeDress, setActiveDress] = useState(STYLISH_DRESSES[0]);
   const [dressTint, setDressTint] = useState(DRESS_TINTS[0]);
 
+  const HERO_SLIDES = [
+    { img: '/images/hero-model-side.jpg', title: 'Dress for the', italic: 'season!', tag: '• COS PAL COUTURE EDIT •' },
+    { img: '/images/dresses/dress-champagne.png', title: 'Elegance in', italic: 'every fold.', tag: '• RED CARPET CAPSULE •' },
+    { img: '/images/dresses/dress-crimson.png', title: 'Bold, timeless', italic: 'couture.', tag: '• RUNWAY SIGNATURE •' },
+  ];
+
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
   const scrollQuickNav = (dir: 'left' | 'right') => {
     if (!quickNavRef.current) return;
     quickNavRef.current.scrollBy({ left: dir === 'left' ? -320 : 320, behavior: 'smooth' });
@@ -307,24 +322,46 @@ export default function HomeClient({
         />
 
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-          {/* Left Signature Gown */}
+          {/* Left Signature Gown Slider */}
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
-            <div className="w-full max-w-[390px] aspect-[3/4] relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80">
-              <Hero3DScene />
+            <div className="w-full max-w-[390px] aspect-[3/4] relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 bg-[#F3E8E2]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={HERO_SLIDES[heroSlide].img}
+                  src={HERO_SLIDES[heroSlide].img}
+                  alt="COS PAL Couture Slide"
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="w-full h-full object-cover object-center"
+                />
+              </AnimatePresence>
             </div>
           </div>
 
           {/* Right Editorial Typography */}
           <div className="lg:col-span-6 text-center lg:text-left space-y-8 lg:pl-8">
-            <p className="hero-stagger text-[11px] uppercase tracking-[0.32em] text-[#4A3323]/80 font-semibold">
-              • COS PAL COUTURE EDIT •
-            </p>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={heroSlide}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.45 }}
+                className="space-y-6"
+              >
+                <p className="text-[11px] uppercase tracking-[0.32em] text-[#4A3323]/80 font-semibold">
+                  {HERO_SLIDES[heroSlide].tag}
+                </p>
 
-            <h1 className="hero-stagger text-4xl sm:text-5xl xl:text-6xl font-serif font-normal tracking-[-0.02em] leading-tight text-[#3B2618]">
-              Dress for the <span className="italic">season!</span>
-            </h1>
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-serif font-normal tracking-[-0.02em] leading-tight text-[#3B2618]">
+                  {HERO_SLIDES[heroSlide].title} <span className="italic">{HERO_SLIDES[heroSlide].italic}</span>
+                </h1>
+              </motion.div>
+            </AnimatePresence>
 
-            <div className="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
                 href="/shop"
                 className="px-9 py-3.5 border border-[#4A3323] text-[#4A3323] text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-[#4A3323] hover:text-white transition-all"
@@ -337,6 +374,21 @@ export default function HomeClient({
               >
                 Couture Dresses
               </a>
+            </div>
+
+            {/* Slide Indicator Dots */}
+            <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-2">
+              {HERO_SLIDES.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setHeroSlide(idx)}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    heroSlide === idx ? 'w-8 bg-[#4A3323]' : 'w-2 bg-[#4A3323]/30'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
