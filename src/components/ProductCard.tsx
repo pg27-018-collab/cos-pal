@@ -85,11 +85,6 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
               -{discountPct}%
             </span>
           )}
-          {product.has3DModel && (
-            <span className="px-2.5 py-1 rounded-full bg-[#B4A7D6]/90 text-zinc-950 text-[10px] font-semibold tracking-wider uppercase backdrop-blur-md">
-              3D
-            </span>
-          )}
         </div>
 
         {/* Wishlist Button */}

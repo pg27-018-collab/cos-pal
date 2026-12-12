@@ -153,43 +153,14 @@ function ProductDetailContent() {
   return (
     <div className="pt-28 pb-24 px-6 sm:px-10 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* Left: Image or 3D Viewer */}
+        {/* Left: Product Image */}
         <div className="lg:col-span-7 space-y-4">
           <div className="relative rounded-3xl overflow-hidden bg-[#EAE4DC] aspect-[4/5] sm:aspect-[5/4]">
-            {viewMode === '3d' && product.has3DModel ? (
-              <Product3DViewer
-                modelType={(product.modelType as ModelType) || 'jacket'}
-                colorHex={selectedColor.hex}
-                showHotspots={true}
-              />
-            ) : (
-              <img
-                src={images[0]}
-                alt={product.name}
-                className="w-full h-full object-cover"
-              />
-            )}
-
-            {product.has3DModel && (
-              <div className="absolute top-4 right-4 flex gap-2 bg-white/85 backdrop-blur-md p-1 rounded-full border border-zinc-200 shadow-sm">
-                <button
-                  onClick={() => setViewMode('image')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
-                    viewMode === 'image' ? 'bg-zinc-950 text-white' : 'text-zinc-700'
-                  }`}
-                >
-                  <ImageIcon className="w-3.5 h-3.5" /> Photo
-                </button>
-                <button
-                  onClick={() => setViewMode('3d')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
-                    viewMode === '3d' ? 'bg-zinc-950 text-white' : 'text-zinc-700'
-                  }`}
-                >
-                  <Box className="w-3.5 h-3.5" /> 3D View
-                </button>
-              </div>
-            )}
+            <img
+              src={images[0]}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
 
