@@ -121,7 +121,7 @@ export default function Navbar() {
               aria-label="Account"
             >
               <User className="w-4 h-4" />
-              {user && (
+              {mounted && user && (
                 <span className="hidden xl:inline text-xs font-medium text-zinc-800">
                   {user.name.split(' ')[0]}
                 </span>
