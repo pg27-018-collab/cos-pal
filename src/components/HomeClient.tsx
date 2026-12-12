@@ -357,6 +357,46 @@ export default function HomeClient({
         </div>
       </section>
 
+      {/* EDITORIAL COLLAGE STRIP (Alternating Tall & Stacked Tiles) */}
+      <section className="py-6 px-4 sm:px-8 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 h-[420px] sm:h-[460px]">
+          {/* Col 1: Tall */}
+          <Link href={`/couture/${STYLISH_DRESSES[1].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+            <img src={STYLISH_DRESSES[1].img} alt={STYLISH_DRESSES[1].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </Link>
+
+          {/* Col 2: 2 Stacked */}
+          <div className="grid grid-rows-2 gap-3 h-full">
+            <Link href={`/couture/${STYLISH_DRESSES[2].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+              <img src={STYLISH_DRESSES[2].img} alt={STYLISH_DRESSES[2].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </Link>
+            <Link href={`/couture/${STYLISH_DRESSES[3].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+              <img src={STYLISH_DRESSES[3].img} alt={STYLISH_DRESSES[3].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </Link>
+          </div>
+
+          {/* Col 3: Tall */}
+          <Link href={`/couture/${STYLISH_DRESSES[4].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2] hidden sm:block">
+            <img src={STYLISH_DRESSES[4].img} alt={STYLISH_DRESSES[4].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </Link>
+
+          {/* Col 4: 2 Stacked */}
+          <div className="hidden lg:grid grid-rows-2 gap-3 h-full">
+            <Link href={`/couture/${STYLISH_DRESSES[5].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+              <img src={STYLISH_DRESSES[5].img} alt={STYLISH_DRESSES[5].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </Link>
+            <Link href={`/couture/${STYLISH_DRESSES[6].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+              <img src={STYLISH_DRESSES[6].img} alt={STYLISH_DRESSES[6].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </Link>
+          </div>
+
+          {/* Col 5: Tall */}
+          <Link href={`/couture/${STYLISH_DRESSES[7].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2] hidden lg:block">
+            <img src={STYLISH_DRESSES[7].img} alt={STYLISH_DRESSES[7].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </Link>
+        </div>
+      </section>
+
       {/* 2. SECTION A: FEATURED COLLECTIONS */}
       <section id="collections" className="py-24 px-6 sm:px-10 max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
