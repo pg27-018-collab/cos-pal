@@ -292,77 +292,66 @@ export default function HomeClient({
         theme === 'dark' ? 'bg-[#0F0D13] text-[#FAF7F2]' : 'bg-[#FAF7F2] text-[#1C1622]'
       }`}
     >
-      {/* 1. IMMERSIVE EDITORIAL HERO */}
-      <section className="relative min-h-[88vh] w-full flex items-center pt-28 pb-20 px-6 sm:px-10 overflow-hidden bg-[#FAF7F2]">
-        {/* Subtle Full-Bleed Background Banner */}
+      {/* 1. IMMERSIVE EDITORIAL HERO BANNER */}
+      <section className="relative min-h-[78vh] w-full flex items-center pt-28 pb-16 px-6 sm:px-12 overflow-hidden bg-gradient-to-r from-[#D8BC9E] via-[#E8D5C1] to-[#FAF7F2]">
         <img
           src="/images/hero-gown.jpg"
-          alt="COS PAL Couture Background"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25 scale-105 pointer-events-none"
+          alt="COS PAL Couture Banner"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-20 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/80 to-[#FAF7F2]/30 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-          {/* Left Typography */}
-          <div className="lg:col-span-6 space-y-7">
-            <div className="hero-stagger flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-zinc-600 font-semibold">
-              <span className="w-8 h-[1px] bg-zinc-400" />
-              COS PAL • Couture &amp; Luxury
-            </div>
-
-            <h1 className="hero-stagger text-5xl sm:text-7xl xl:text-[5.25rem] font-semibold tracking-[-0.03em] leading-[0.94] text-[#1C1622]">
-              WEAR YOUR <br />
-              <span className="font-serif italic font-normal text-[#4C3F5E]">WORLD.</span>
-            </h1>
-
-            <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
-              <Link
-                href="/shop"
-                className="px-7 py-3.5 rounded-full bg-[#1C1622] text-[#FAF7F2] text-[11px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2.5 hover:bg-[#32283D] transition-all shadow-md"
-              >
-                Explore Collection
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <a
-                href="#dress-lookbook"
-                className="px-7 py-3.5 rounded-full bg-white/75 backdrop-blur-md border border-[#1C1622]/20 text-[#1C1622] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-white transition-all"
-              >
-                View Couture Dresses
-              </a>
-            </div>
-          </div>
-
-          {/* Right Signature Gown Showcase */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[400px] aspect-[3/4] relative rounded-3xl overflow-hidden shadow-2xl border border-white/60">
+          {/* Left Signature Gown */}
+          <div className="lg:col-span-6 flex justify-center lg:justify-start">
+            <div className="w-full max-w-[390px] aspect-[3/4] relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80">
               <Hero3DScene />
             </div>
           </div>
-        </div>
 
-        {/* Scroll Indicator */}
-        <a
-          href="#quick-nav"
-          className="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-zinc-500 hover:text-[#1C1622] transition-colors"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="w-4 h-4 animate-bounce" />
-        </a>
+          {/* Right Editorial Typography */}
+          <div className="lg:col-span-6 text-center lg:text-left space-y-6">
+            <p className="hero-stagger text-[11px] uppercase tracking-[0.28em] text-[#4A3323] font-semibold">
+              • COS PAL COUTURE EDIT •
+            </p>
+
+            <h1 className="hero-stagger text-5xl sm:text-7xl font-serif font-normal tracking-tight leading-[0.98] text-[#3B2618]">
+              Dress for <br />
+              the <span className="italic">season!</span>
+            </h1>
+
+            <div className="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <Link
+                href="/shop"
+                className="px-8 py-3.5 border border-[#4A3323] text-[#4A3323] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#4A3323] hover:text-white transition-all"
+              >
+                Shop Now
+              </Link>
+              <a
+                href="#dress-lookbook"
+                className="px-8 py-3.5 bg-white/85 text-[#3B2618] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-white transition-all shadow-sm"
+              >
+                Couture Dresses
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* EASY-TO-USE QUICK CATEGORY BAR */}
-      <section id="quick-nav" className="py-6 px-6 sm:px-10 border-y border-zinc-200/80 bg-white/70 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 overflow-x-auto pb-1">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 font-semibold shrink-0 mr-2">
-            Quick Shop:
-          </span>
-          {QUICK_CATEGORIES.map((cat) => (
+      {/* CIRCULAR QUICK SHOP STRIP */}
+      <section id="quick-nav" className="py-10 px-6 sm:px-10 bg-white border-b border-zinc-200/70">
+        <div className="max-w-6xl mx-auto flex items-center justify-start sm:justify-center gap-6 overflow-x-auto pb-2">
+          {STYLISH_DRESSES.slice(0, 6).map((d) => (
             <Link
-              key={cat.label}
-              href={cat.href}
-              className="px-4 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#1C1622] hover:text-[#FAF7F2] border border-zinc-200 text-xs font-medium text-[#1C1622] transition-colors shrink-0"
+              key={d.id}
+              href={`/couture/${d.id}`}
+              className="group flex flex-col items-center gap-2 shrink-0"
             >
-              {cat.label}
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E8D5C1] group-hover:border-[#4A3323] transition-colors shadow-sm">
+                <img src={d.img} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <span className="text-[11px] font-medium text-[#3B2618] max-w-[96px] truncate text-center">
+                {d.name}
+              </span>
             </Link>
           ))}
         </div>
