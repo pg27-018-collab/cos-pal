@@ -296,35 +296,35 @@ export default function HomeClient({
       <section className="relative min-h-screen w-full flex items-center pt-28 pb-16 px-6 sm:px-10 bg-gradient-to-br from-[#FAF7F2] via-[#F3E8E2]/70 to-[#E6DFF2]/60">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Typography */}
-          <div className="lg:col-span-6 z-10 space-y-6">
-            <div className="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-zinc-900/10 text-[11px] uppercase tracking-[0.22em] text-[#1C1622] font-semibold shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
-              COS PAL • Couture &amp; Modern Luxury
+          <div className="lg:col-span-6 z-10 space-y-7">
+            <div className="hero-stagger flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-zinc-500 font-semibold">
+              <span className="w-8 h-[1px] bg-zinc-400" />
+              COS PAL • Couture &amp; Luxury
             </div>
 
-            <h1 className="hero-stagger text-5xl sm:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95] text-[#1C1622]">
+            <h1 className="hero-stagger text-5xl sm:text-7xl xl:text-[5.25rem] font-semibold tracking-[-0.03em] leading-[0.94] text-[#1C1622]">
               WEAR YOUR <br />
               <span className="font-serif italic font-normal text-[#4C3F5E]">WORLD.</span>
             </h1>
 
-            <p className="hero-stagger text-base sm:text-lg text-zinc-600 max-w-md leading-relaxed">
-              Fashion beyond boundaries. Discover effortless luxury dresses, architectural tailoring,
-              and modern wearables crafted for your next identity.
+            <p className="hero-stagger text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed font-normal">
+              Fashion beyond boundaries. Effortless couture dresses, architectural tailoring, and
+              modern essentials crafted for your next identity.
             </p>
 
-            <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+            <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/shop"
-                className="px-7 py-4 rounded-full bg-[#1C1622] text-[#FAF7F2] text-xs uppercase tracking-[0.18em] font-semibold flex items-center gap-2 hover:bg-[#32283D] transition-all hover:scale-[1.02] shadow-lg"
+                className="px-7 py-3.5 rounded-full bg-[#1C1622] text-[#FAF7F2] text-[11px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2.5 hover:bg-[#32283D] transition-all shadow-md"
               >
                 Explore Collection
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <a
                 href="#dress-lookbook"
-                className="px-7 py-4 rounded-full bg-white/85 backdrop-blur-md border border-zinc-900/15 text-[#1C1622] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white transition-all shadow-sm"
+                className="px-7 py-3.5 rounded-full bg-transparent border border-[#1C1622]/25 text-[#1C1622] text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-white/80 transition-all"
               >
-                View Stylish Dresses
+                View Couture Dresses
               </a>
             </div>
           </div>
