@@ -446,16 +446,12 @@ export default function HomeClient({
               Stylish Dresses <br />
               <span className="font-serif italic font-normal text-[#4C3F5E]">For Every Moment.</span>
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-              Explore our signature gowns, liquid satin midis, and tailored silk dresses. Select a
-              silhouette and preview colorway tones effortlessly.
-            </p>
 
-            {/* Dress Selector */}
+            {/* Dress Selector (Top 4 Featured) */}
             <div className="space-y-2.5">
               <p className="text-xs uppercase tracking-[0.18em] text-zinc-500 font-semibold">Select Dress</p>
               <div className="flex flex-wrap gap-2">
-                {STYLISH_DRESSES.map((d) => (
+                {STYLISH_DRESSES.slice(0, 4).map((d) => (
                   <button
                     key={d.id}
                     onClick={() => setActiveDress(d)}
