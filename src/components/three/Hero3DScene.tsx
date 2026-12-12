@@ -44,7 +44,7 @@ export default function Hero3DScene() {
         style={{ transformStyle: 'preserve-3d' }}
       >
         <img
-          src="/images/hero-gown.png"
+          src="/images/hero-gown.jpg"
           alt="COS PAL Signature Couture Gown"
           className="w-full h-full object-cover object-center scale-[1.02]"
         />
