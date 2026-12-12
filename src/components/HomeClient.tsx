@@ -74,7 +74,7 @@ const STYLISH_DRESSES = [
     price: '₹34,999',
     priceValue: 34999,
     material: 'Layered Organza & Hand-Beaded Tulle',
-    img: '/images/hero-gown.jpg',
+    img: '/images/hero-model-side.jpg',
     href: '/shop?category=womens-clothing',
   },
   {

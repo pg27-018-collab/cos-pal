@@ -6,7 +6,7 @@ import { useStore } from '@/context/StoreContext';
 import { ShoppingBag, Truck, RotateCcw, Ruler, X, Sparkles } from 'lucide-react';
 
 const COUTURE_CATALOG = [
-  { id: 'glacier-ball-gown', name: 'Glacier Shimmer Ball Gown', tag: 'Signature Couture', price: 34999, material: 'Layered Organza & Hand-Beaded Tulle', img: '/images/hero-gown.jpg' },
+  { id: 'glacier-ball-gown', name: 'Glacier Shimmer Ball Gown', tag: 'Signature Couture', price: 34999, material: 'Layered Organza & Hand-Beaded Tulle', img: '/images/hero-model-side.jpg' },
   { id: 'champagne-draped-gown', name: 'Champagne Draped Silk Gown', tag: 'Red Carpet Edit', price: 42999, material: 'Crystal-Beaded Tulle & Silk Organza', img: '/images/dresses/dress-champagne.png' },
   { id: 'crimson-beaded-gown', name: 'Crimson Beaded Couture Gown', tag: 'Runway Capsule', price: 45999, material: 'Hand-Embellished Ruby Tulle & Satin', img: '/images/dresses/dress-crimson.png' },
   { id: 'seraphim-winged-gown', name: 'Seraphim Winged Lace Gown', tag: 'Fantasy Couture', price: 54999, material: 'Ivory Chantilly Lace & Sculpted Wings', img: '/images/dresses/dress-angel.png' },
