@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter, usePathname } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { Search, ShoppingBag, Heart, User, Menu, X, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { Search, ShoppingBag, Heart, User, Menu, X, ShieldCheck, Sun, Moon, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = [
@@ -17,6 +18,8 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
   const { cartCount, setIsCartOpen, setIsSearchOpen, wishlistIds, user, toast, theme, toggleTheme } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -24,10 +27,22 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 pointer-events-none">
         <div className="max-w-7xl mx-auto pointer-events-auto bg-[#F5F2EB]/85 backdrop-blur-xl border border-zinc-900/10 rounded-full px-5 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-sm">
-          {/* Brand */}
-          <Link href="/" className="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
-            COS PAL
-          </Link>
+          {/* Brand + Back */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {pathname !== '/' && (
+              <button
+                onClick={() => router.back()}
+                className="p-1.5 rounded-full bg-zinc-950/5 hover:bg-zinc-950/15 text-zinc-900 transition-colors cursor-pointer"
+                aria-label="Go back"
+                title="Go Back"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <Link href="/" className="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
+              COS PAL
+            </Link>
+          </div>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
