@@ -28,7 +28,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#F5F2EB] z-[65] shadow-2xl flex flex-col border-l border-zinc-200"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#F5F2EB] text-zinc-950 z-[65] shadow-2xl flex flex-col border-l border-zinc-200"
           >
             {/* Header */}
             <div className="px-6 py-5 border-b border-zinc-200 flex items-center justify-between">
