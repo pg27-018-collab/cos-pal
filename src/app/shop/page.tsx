@@ -117,6 +117,29 @@ function ShopContent() {
         </div>
       </div>
 
+      {/* Quick Category Tabs */}
+      <div className="flex items-center gap-2 overflow-x-auto py-4 border-b border-zinc-200">
+        <button
+          onClick={() => setCategory('')}
+          className={`px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+            category === '' ? 'bg-zinc-950 text-white' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'
+          }`}
+        >
+          All
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.id}
+            onClick={() => setCategory(c.slug)}
+            className={`px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+              category === c.slug ? 'bg-zinc-950 text-white' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'
+            }`}
+          >
+            {c.name}
+          </button>
+        ))}
+      </div>
+
       {/* Expandable Filters */}
       {showFilters && (
         <div className="my-6 p-6 rounded-3xl bg-white/80 backdrop-blur-md border border-zinc-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
