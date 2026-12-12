@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
@@ -22,6 +22,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const { cartCount, setIsCartOpen, setIsSearchOpen, wishlistIds, user, toast, theme, toggleTheme } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
     <>
@@ -103,7 +105,7 @@ export default function Navbar() {
               )}
             </button>
 
-            {user?.role === 'ADMIN' && (
+            {mounted && user?.role === 'ADMIN' && (
               <Link
                 href="/admin"
                 className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2563EB] text-white text-[11px] font-semibold tracking-wide hover:bg-blue-700 transition-colors"
