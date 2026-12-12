@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
 import Navbar from '@/components/Navbar';
@@ -21,7 +22,9 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className="bg-[#F5F2EB] text-zinc-950 antialiased selection:bg-[#B4A7D6]/40 selection:text-zinc-950 font-sans">
         <StoreProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           <CartDrawer />
           <SearchOverlay />
           <main className="min-h-screen">{children}</main>
