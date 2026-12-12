@@ -357,16 +357,16 @@ export default function HomeClient({
       </section>
 
       {/* EDITORIAL COLLAGE STRIP (Alternating Tall & Stacked Tiles) */}
-      <section className="py-6 px-4 sm:px-8 bg-white">
+      <section className="py-10 px-4 sm:px-8 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 h-[420px] sm:h-[460px]">
           {/* Col 1: Tall */}
-          <Link href={`/couture/${STYLISH_DRESSES[1].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+          <Link href={`/couture/${STYLISH_DRESSES[1].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2] h-full min-h-0">
             <img src={STYLISH_DRESSES[1].img} alt={STYLISH_DRESSES[1].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           </Link>
 
           {/* Col 2: 2 Stacked */}
-          <div className="grid grid-rows-2 gap-3 h-full">
-            <Link href={`/couture/${STYLISH_DRESSES[2].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
+          <div className="grid grid-rows-2 gap-3 h-full min-h-0">
+            <Link href={`/couture/${STYLISH_DRESSES[2].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2] min-h-0">
               <img src={STYLISH_DRESSES[2].img} alt={STYLISH_DRESSES[2].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </Link>
             <Link href={`/couture/${STYLISH_DRESSES[3].id}`} className="group relative overflow-hidden rounded-lg bg-[#F3E8E2]">
