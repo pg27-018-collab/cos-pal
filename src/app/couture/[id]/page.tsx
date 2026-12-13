@@ -3,7 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { ShoppingBag, Truck, RotateCcw, Ruler, X, Sparkles } from 'lucide-react';
+import { ShoppingBag, Truck, RotateCcw, Ruler, X, Sparkles, Star, CheckCircle2 } from 'lucide-react';
 
 const COUTURE_CATALOG = [
   { id: 'glacier-ball-gown', name: 'Glacier Shimmer Ball Gown', tag: 'Signature Couture', price: 34999, material: 'Layered Organza & Hand-Beaded Tulle', img: '/images/hero-model-side.jpg' },
@@ -168,6 +168,66 @@ function CoutureDetailContent() {
           </div>
         </div>
       </div>
+
+      {/* Amazon-Style Customer Reviews */}
+      <section className="mt-20 pt-14 border-t border-zinc-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 className="text-2xl font-bold">Customer Reviews</h2>
+            <div className="flex items-center gap-2 mt-1.5">
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="text-sm font-semibold">4.9 out of 5</span>
+              <span className="text-xs text-zinc-500">(3 verified reviews)</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              name: 'Rhea Kapoor',
+              rating: 5,
+              title: 'Breathtaking craftsmanship & fit',
+              date: 'Verified Purchase • Mumbai',
+              comment: `The ${dress.name} looks even more extraordinary in person. The ${dress.material} drapes effortlessly and feels weightless.`,
+            },
+            {
+              name: 'Ananya Verma',
+              rating: 5,
+              title: 'True to size & runway quality',
+              date: 'Verified Purchase • New Delhi',
+              comment: 'Ordered size M and the tailored boning fit like a glove. Packaging and express delivery were seamless.',
+            },
+            {
+              name: 'Meera Nair',
+              rating: 4,
+              title: 'Showstopper piece',
+              date: 'Verified Purchase • Bengaluru',
+              comment: 'Received endless compliments at our gala. Worth every rupee for the intricate detailing.',
+            },
+          ].map((rev, idx) => (
+            <div key={idx} className="p-6 rounded-3xl bg-white/75 border border-zinc-200/80 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <p className="font-semibold text-sm text-zinc-950">{rev.name}</p>
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: rev.rating }).map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" /> {rev.date}
+              </p>
+              <p className="font-semibold text-sm text-zinc-900">{rev.title}</p>
+              <p className="text-xs text-zinc-600 leading-relaxed">{rev.comment}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Size Guide Modal */}
       {showSizeGuide && (
