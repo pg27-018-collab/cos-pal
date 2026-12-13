@@ -77,11 +77,7 @@ function CoutureDetailContent() {
         {/* Right Details */}
         <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#7C3AED] font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              COS PAL Couture • {dress.tag}
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mt-2">{dress.name}</h1>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">{dress.name}</h1>
             <p className="text-2xl sm:text-3xl font-bold mt-4">₹{dress.price.toLocaleString('en-IN')}</p>
           </div>
 
