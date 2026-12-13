@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
+import { FALLBACK_PRODUCTS } from '@/lib/fallbackProducts';
 
 export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
+  const { slug } = await context.params;
   try {
-    const { slug } = await context.params;
     const product = await prisma.product.findFirst({
       where: { OR: [{ slug }, { id: slug }] },
       include: {
@@ -17,24 +18,28 @@ export async function GET(
       },
     });
 
-    if (!product) {
-      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    if (product) {
+      const related = await prisma.product.findMany({
+        where: {
+          categoryId: product.categoryId,
+          id: { not: product.id },
+        },
+        include: { category: true, brand: true },
+        take: 4,
+      });
+
+      return NextResponse.json({ product, related });
     }
-
-    const related = await prisma.product.findMany({
-      where: {
-        categoryId: product.categoryId,
-        id: { not: product.id },
-      },
-      include: { category: true, brand: true },
-      take: 4,
-    });
-
-    return NextResponse.json({ product, related });
   } catch (error) {
-    console.error('Product detail error:', error);
-    return NextResponse.json({ error: 'Failed to load product' }, { status: 500 });
+    console.warn('Prisma fallback activated in /api/products/[slug]:', error);
   }
+
+  const fbProduct = FALLBACK_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
+  if (!fbProduct) {
+    return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+  }
+  const fbRelated = FALLBACK_PRODUCTS.filter((p) => p.id !== fbProduct.id).slice(0, 4);
+  return NextResponse.json({ product: { ...fbProduct, reviews: [] }, related: fbRelated });
 }
 
 export async function PATCH(
