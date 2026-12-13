@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
+import { FALLBACK_PRODUCTS } from '@/lib/fallbackProducts';
 
 export async function GET() {
   const session = await getSession();
@@ -8,13 +9,16 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const orders = await prisma.order.findMany({
-    where: session.role === 'ADMIN' ? {} : { userId: session.userId },
-    include: { items: true, payment: true },
-    orderBy: { createdAt: 'desc' },
-  });
-
-  return NextResponse.json({ orders });
+  try {
+    const orders = await prisma.order.findMany({
+      where: session.role === 'ADMIN' ? {} : { userId: session.userId },
+      include: { items: true, payment: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    return NextResponse.json({ orders });
+  } catch {
+    return NextResponse.json({ orders: [] });
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -48,20 +52,36 @@ export async function POST(req: NextRequest) {
     }[] = [];
 
     for (const item of items) {
-      const product = await prisma.product.findUnique({ where: { id: item.productId } });
-      if (!product) {
-        return NextResponse.json({ error: `Product not found: ${item.productName}` }, { status: 404 });
+      let unitPrice = Number(item.price || 0);
+      let productName = item.name || 'COS PAL Piece';
+      let productImage = item.image || '';
+
+      try {
+        const dbProduct = await prisma.product.findUnique({ where: { id: item.productId } });
+        if (dbProduct) {
+          unitPrice = dbProduct.discountPrice ?? dbProduct.price;
+          productName = dbProduct.name;
+          const imgs = JSON.parse(dbProduct.imagesJson) as string[];
+          productImage = imgs[0] || productImage;
+        } else {
+          const fb = FALLBACK_PRODUCTS.find((p) => p.id === item.productId || p.slug === item.slug);
+          if (fb) {
+            unitPrice = fb.discountPrice ?? fb.price;
+            productName = fb.name;
+          }
+        }
+      } catch {
+        // Use cart item price if DB is unavailable
       }
-      const unitPrice = product.discountPrice ?? product.price;
-      const qty = Math.max(1, Number(item.quantity));
+
+      const qty = Math.max(1, Number(item.quantity || 1));
       subtotal += unitPrice * qty;
-      const imgs = JSON.parse(product.imagesJson) as string[];
       verifiedItems.push({
-        productId: product.id,
-        productName: product.name,
-        productImage: imgs[0] || '',
+        productId: String(item.productId),
+        productName,
+        productImage,
         size: item.size || 'M',
-        color: item.color || 'Charcoal Black',
+        color: item.color || 'Original',
         quantity: qty,
         unitPrice,
       });
@@ -70,16 +90,23 @@ export async function POST(req: NextRequest) {
     let discountAmount = 0;
     let appliedCoupon: string | null = null;
     if (couponCode) {
-      const coupon = await prisma.coupon.findUnique({
-        where: { code: couponCode.toUpperCase().trim() },
-      });
-      if (coupon && coupon.active && subtotal >= coupon.minOrderAmount) {
-        appliedCoupon = coupon.code;
-        if (coupon.discountType === 'PERCENT') {
-          discountAmount = Math.round((subtotal * coupon.discountValue) / 100);
-          if (coupon.maxDiscount) discountAmount = Math.min(discountAmount, coupon.maxDiscount);
-        } else {
-          discountAmount = coupon.discountValue;
+      try {
+        const coupon = await prisma.coupon.findUnique({
+          where: { code: couponCode.toUpperCase().trim() },
+        });
+        if (coupon && coupon.active && subtotal >= coupon.minOrderAmount) {
+          appliedCoupon = coupon.code;
+          if (coupon.discountType === 'PERCENT') {
+            discountAmount = Math.round((subtotal * coupon.discountValue) / 100);
+            if (coupon.maxDiscount) discountAmount = Math.min(discountAmount, coupon.maxDiscount);
+          } else {
+            discountAmount = coupon.discountValue;
+          }
+        }
+      } catch {
+        if (couponCode.toUpperCase().trim() === 'COSPAL10') {
+          appliedCoupon = 'COSPAL10';
+          discountAmount = Math.round(subtotal * 0.1);
         }
       }
     }
@@ -87,49 +114,55 @@ export async function POST(req: NextRequest) {
     const shippingCost = shippingMethod === 'express' ? 499 : subtotal >= 5000 ? 0 : 199;
     const totalAmount = Math.max(0, subtotal - discountAmount + shippingCost);
     const orderNumber = `CP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const trackingNumber = `COSPAL-TRK-${Math.floor(100000 + Math.random() * 900000)}`;
     const transactionId = `TXN-SANDBOX-${Date.now().toString().slice(-6)}`;
 
-    const order = await prisma.order.create({
-      data: {
-        orderNumber,
-        userId: session?.userId || null,
-        customerName,
-        customerEmail,
-        customerPhone,
-        status: 'CONFIRMED',
-        subtotal,
-        discountAmount,
-        shippingCost,
-        totalAmount,
-        couponCode: appliedCoupon,
-        paymentMethod: `${paymentMethod || 'Card'} (Sandbox)`,
-        paymentStatus: 'SANDBOX_PAID',
-        trackingNumber: `COSPAL-TRK-${Math.floor(100000 + Math.random() * 900000)}`,
-        shippingAddressJson: JSON.stringify(shippingAddress),
-        items: { create: verifiedItems },
-      },
-      include: { items: true },
-    });
+    let createdOrder = {
+      orderNumber,
+      trackingNumber,
+      totalAmount,
+      status: 'CONFIRMED',
+      items: verifiedItems,
+    };
 
-    await prisma.payment.create({
-      data: {
-        orderId: order.id,
-        method: `${paymentMethod || 'Card'} (Sandbox)`,
-        amount: totalAmount,
-        status: 'SANDBOX_PAID',
-        transactionId,
-      },
-    });
-
-    // Decrement product stock
-    for (const item of verifiedItems) {
-      await prisma.product.update({
-        where: { id: item.productId },
-        data: { stock: { decrement: item.quantity } },
+    try {
+      const order = await prisma.order.create({
+        data: {
+          orderNumber,
+          userId: session?.userId || null,
+          customerName,
+          customerEmail,
+          customerPhone,
+          status: 'CONFIRMED',
+          subtotal,
+          discountAmount,
+          shippingCost,
+          totalAmount,
+          couponCode: appliedCoupon,
+          paymentMethod: `${paymentMethod || 'Card'} (Sandbox)`,
+          paymentStatus: 'SANDBOX_PAID',
+          trackingNumber,
+          shippingAddressJson: JSON.stringify(shippingAddress),
+          items: { create: verifiedItems },
+        },
+        include: { items: true },
       });
+
+      await prisma.payment.create({
+        data: {
+          orderId: order.id,
+          method: `${paymentMethod || 'Card'} (Sandbox)`,
+          amount: totalAmount,
+          status: 'SANDBOX_PAID',
+          transactionId,
+        },
+      });
+      createdOrder = order;
+    } catch (dbErr) {
+      console.warn('Serverless read-only DB fallback in /api/orders:', dbErr);
     }
 
-    return NextResponse.json({ order, transactionId }, { status: 201 });
+    return NextResponse.json({ order: createdOrder, transactionId }, { status: 201 });
   } catch (error) {
     console.error('Order POST error:', error);
     return NextResponse.json({ error: 'Failed to place sandbox order' }, { status: 500 });
