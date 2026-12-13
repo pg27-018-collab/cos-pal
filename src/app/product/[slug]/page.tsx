@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useStore } from '@/context/StoreContext';
 import { formatINR, getDiscountPercent, safeJsonParse } from '@/lib/format';
+import { getUniqueProductReviews } from '@/lib/reviews';
 import ProductCard, { ProductCardData } from '@/components/ProductCard';
 import type { ModelType } from '@/components/three/Product3DViewer';
 import { Heart, ShoppingBag, Star, Truck, RotateCcw, Box, Image as ImageIcon, Ruler, X } from 'lucide-react';
@@ -351,32 +352,7 @@ function ProductDetailContent() {
         <div className="lg:col-span-7 space-y-4">
           {(product.reviews.length > 0
             ? product.reviews
-            : [
-                {
-                  id: 'def-1',
-                  authorName: 'Vikramaditya Rao',
-                  rating: 5,
-                  title: 'Architectural perfection & premium feel',
-                  comment: `The ${product.name} exceeded my expectations. The ${product.material} feels luxurious and the fit is spot-on.`,
-                  createdAt: new Date().toISOString(),
-                },
-                {
-                  id: 'def-2',
-                  authorName: 'Rhea Kapoor',
-                  rating: 5,
-                  title: 'Worth every rupee',
-                  comment: 'Fast delivery, minimal luxury packaging, and impeccable stitching. Already ordered a second colorway.',
-                  createdAt: new Date().toISOString(),
-                },
-                {
-                  id: 'def-3',
-                  authorName: 'Kabir Mehta',
-                  rating: 4,
-                  title: 'Clean, futuristic silhouette',
-                  comment: 'Great everyday versatility and very comfortable. True to size.',
-                  createdAt: new Date().toISOString(),
-                },
-              ]
+            : getUniqueProductReviews(product.slug, product.name, product.material)
           ).map((r) => (
             <div key={r.id} className="p-6 rounded-3xl bg-white/60 border border-zinc-200/80">
               <div className="flex items-center justify-between">

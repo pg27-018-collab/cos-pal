@@ -3,6 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
+import { getUniqueProductReviews } from '@/lib/reviews';
 import { ShoppingBag, Truck, RotateCcw, Ruler, X, Sparkles, Star, CheckCircle2 } from 'lucide-react';
 
 const COUTURE_CATALOG = [
@@ -187,32 +188,10 @@ function CoutureDetailContent() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              name: 'Rhea Kapoor',
-              rating: 5,
-              title: 'Breathtaking craftsmanship & fit',
-              date: 'Verified Purchase • Mumbai',
-              comment: `The ${dress.name} looks even more extraordinary in person. The ${dress.material} drapes effortlessly and feels weightless.`,
-            },
-            {
-              name: 'Ananya Verma',
-              rating: 5,
-              title: 'True to size & runway quality',
-              date: 'Verified Purchase • New Delhi',
-              comment: 'Ordered size M and the tailored boning fit like a glove. Packaging and express delivery were seamless.',
-            },
-            {
-              name: 'Meera Nair',
-              rating: 4,
-              title: 'Showstopper piece',
-              date: 'Verified Purchase • Bengaluru',
-              comment: 'Received endless compliments at our gala. Worth every rupee for the intricate detailing.',
-            },
-          ].map((rev, idx) => (
-            <div key={idx} className="p-6 rounded-3xl bg-white/75 border border-zinc-200/80 space-y-2.5">
+          {getUniqueProductReviews(dress.id, dress.name, dress.material).map((rev) => (
+            <div key={rev.id} className="p-6 rounded-3xl bg-white/75 border border-zinc-200/80 space-y-2.5">
               <div className="flex items-center justify-between">
-                <p className="font-semibold text-sm text-zinc-950">{rev.name}</p>
+                <p className="font-semibold text-sm text-zinc-950">{rev.authorName}</p>
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: rev.rating }).map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -220,7 +199,7 @@ function CoutureDetailContent() {
                 </div>
               </div>
               <p className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> {rev.date}
+                <CheckCircle2 className="w-3 h-3" /> {rev.location}
               </p>
               <p className="font-semibold text-sm text-zinc-900">{rev.title}</p>
               <p className="text-xs text-zinc-600 leading-relaxed">{rev.comment}</p>
