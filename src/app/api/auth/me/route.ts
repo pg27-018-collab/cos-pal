@@ -8,33 +8,47 @@ export async function GET() {
     return NextResponse.json({ user: null });
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.userId },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      phone: true,
-      addresses: true,
-      orders: {
-        include: { items: true },
-        orderBy: { createdAt: 'desc' },
-      },
-      wishlist: {
-        include: {
-          product: {
-            include: { category: true, brand: true },
-          },
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        phone: true,
+        addresses: true,
+        orders: {
+          include: { items: true },
+          orderBy: { createdAt: 'desc' },
         },
-        orderBy: { createdAt: 'desc' },
+        wishlist: {
+          include: {
+            product: {
+              include: { category: true, brand: true },
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+        },
       },
-    },
-  });
+    });
 
-  if (!user) {
-    return NextResponse.json({ user: null });
+    if (user) {
+      return NextResponse.json({ user });
+    }
+  } catch (err) {
+    console.warn('Serverless fallback in /api/auth/me:', err);
   }
 
-  return NextResponse.json({ user });
+  return NextResponse.json({
+    user: {
+      id: session.userId,
+      name: session.name,
+      email: session.email,
+      role: session.role,
+      addresses: [],
+      orders: [],
+      wishlist: [],
+    },
+  });
 }

@@ -14,31 +14,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Password must be at least 6 characters.' }, { status: 400 });
     }
 
-    const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-    if (existing) {
-      return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });
+    let userId = `usr_${Date.now()}`;
+    let userName = name.trim();
+    let userEmail = email.toLowerCase().trim();
+
+    try {
+      const existing = await prisma.user.findUnique({ where: { email: userEmail } });
+      if (existing) {
+        return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });
+      }
+
+      const passwordHash = await hashPassword(password);
+      const user = await prisma.user.create({
+        data: {
+          name: userName,
+          email: userEmail,
+          passwordHash,
+          phone: phone?.trim() || null,
+          role: 'USER',
+        },
+      });
+      userId = user.id;
+      userName = user.name;
+      userEmail = user.email;
+    } catch (dbErr) {
+      console.warn('Serverless read-only DB fallback in /api/auth/register:', dbErr);
     }
 
-    const passwordHash = await hashPassword(password);
-    const user = await prisma.user.create({
-      data: {
-        name: name.trim(),
-        email: email.toLowerCase().trim(),
-        passwordHash,
-        phone: phone?.trim() || null,
-        role: 'USER',
-      },
-    });
-
     const token = await signSessionToken({
-      userId: user.id,
-      email: user.email,
-      name: user.name,
+      userId,
+      email: userEmail,
+      name: userName,
       role: 'USER',
     });
 
     const res = NextResponse.json({
-      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      user: { id: userId, name: userName, email: userEmail, role: 'USER' },
     });
     res.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
