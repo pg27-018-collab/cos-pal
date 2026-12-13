@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
     const trackingNumber = `COSPAL-TRK-${Math.floor(100000 + Math.random() * 900000)}`;
     const transactionId = `TXN-SANDBOX-${Date.now().toString().slice(-6)}`;
 
-    let createdOrder = {
+    let createdOrder: Record<string, unknown> = {
       orderNumber,
       trackingNumber,
       totalAmount,
