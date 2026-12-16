@@ -42,7 +42,7 @@ export default function Navbar() {
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <Link href="/" className="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
+            <Link href="/custom-cosplay" className="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-zinc-950 uppercase whitespace-nowrap shrink-0">
               COS PAL
             </Link>
           </div>
