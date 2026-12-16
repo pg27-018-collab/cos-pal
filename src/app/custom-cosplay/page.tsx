@@ -108,10 +108,6 @@ export default function CustomCosplayPage() {
     <div className="pt-28 pb-24 px-6 sm:px-10 max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-4 mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E6DFF2] text-[#1C1622] text-[11px] uppercase tracking-[0.2em] font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
-          Bespoke Cosplay Atelier
-        </div>
         <h1 className="text-4xl sm:text-5xl font-serif font-normal tracking-tight text-[#1C1622]">
           Customisable <span className="italic">Cosplay</span> Dress
         </h1>
