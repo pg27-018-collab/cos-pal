@@ -70,8 +70,8 @@ export default function Footer() {
           <h4 className="text-xs uppercase tracking-[0.2em] text-zinc-400">Client Services</h4>
           <ul className="space-y-2.5 text-sm text-zinc-300">
             <li><Link href="/account" className="hover:text-white">Order Tracking &amp; Account</Link></li>
-            <li><Link href="/shop" className="hover:text-white">Shipping &amp; Returns</Link></li>
-            <li><Link href="/shop" className="hover:text-white">Size &amp; Fit Guide</Link></li>
+            <li><Link href="/shipping-returns" className="hover:text-white">Shipping &amp; Returns</Link></li>
+            <li><Link href="/size-guide" className="hover:text-white">Size &amp; Fit Guide</Link></li>
             <li><Link href="/admin" className="hover:text-[#B4A7D6]">Admin Portal</Link></li>
           </ul>
         </div>
