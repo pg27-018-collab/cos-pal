@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 
 export default function Footer() {
   const { showToast } = useStore();
@@ -42,6 +42,18 @@ export default function Footer() {
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
+
+          <div className="pt-3">
+            <a
+              href="https://cos-pal-wear-your-world.ai.studio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#F5F2EB] text-zinc-950 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#B4A7D6] transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Download COS PAL App
+            </a>
+          </div>
         </div>
 
         <div className="md:col-span-2 space-y-3">
