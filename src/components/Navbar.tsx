@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: 'Streetwear', href: '/shop?category=streetwear' },
   { label: 'Wearables', href: '/shop?category=smart-wearables' },
   { label: 'Collections', href: '/shop' },
+  { label: 'Custom Cosplay', href: '/custom-cosplay' },
   { label: 'Sale', href: '/shop?sort=price_asc' },
 ];
 

@@ -379,6 +379,12 @@ export default function HomeClient({
               >
                 Couture Dresses
               </a>
+              <Link
+                href="/custom-cosplay"
+                className="px-9 py-3.5 bg-[#3B2618] text-white text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-[#4A3323] transition-all shadow-sm"
+              >
+                Custom Cosplay
+              </Link>
             </div>
 
             {/* Slide Indicator Dots */}
