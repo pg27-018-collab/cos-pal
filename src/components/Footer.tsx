@@ -79,9 +79,9 @@ export default function Footer() {
         <div className="md:col-span-3 space-y-3">
           <h4 className="text-xs uppercase tracking-[0.2em] text-zinc-400">Legal &amp; Atelier</h4>
           <ul className="space-y-2.5 text-sm text-zinc-300">
-            <li><Link href="/shop" className="hover:text-white">About COS PAL</Link></li>
-            <li><Link href="/shop" className="hover:text-white">Privacy Policy</Link></li>
-            <li><Link href="/shop" className="hover:text-white">Terms &amp; Conditions</Link></li>
+            <li><Link href="/about" className="hover:text-white">About COS PAL</Link></li>
+            <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
             <li className="text-zinc-500 text-xs pt-2">Mumbai • Milan • Tokyo</li>
           </ul>
         </div>
